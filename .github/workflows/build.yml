@@ -12,7 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
-      - run: unzip VanniAssistant.zip && cd VanniAssistant && sed -i 's/hintTextColor/textColorHint/' app/src/main/res/layout/panel.xml && gradle assembleDebug
+      - run: |
+          unzip VanniAssistant.zip
+          cd VanniAssistant
+          sed -i 's/hintTextColor/textColorHint/' app/src/main/res/layout/panel.xml
+          sed -i -e '/listOf(/a "sex|sexy|nude|nudes" to "No adult chat please. Let us talk about something else.",' -e '/listOf(/a "number|numbers|no dedo|address|ghar|photo|photos|pic|pics|selfie|meet|meeting|milte|milna|milo" to "Chat here bro",' -e '/listOf(/a "your name|tumhara naam|aapka naam" to "I am Janavi. And you?",' -e '/listOf(/a "where.*from|kahan se" to "I am from Mumbai. What about you?",' -e '/listOf(/a "new here" to "Yes, I am new here.",' -e '/listOf(/a "what are you doing|kya kar rahe|kya kar rahi" to "Just chatting. What about you?",' app/src/main/java/com/krishan/vanniassistant/RuleEngine.kt
+          gradle assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: VanniAI
